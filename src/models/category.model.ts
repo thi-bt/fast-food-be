@@ -10,6 +10,7 @@ import {
 } from 'sequelize-typescript';
 import { Ingredient } from './ingredient.model.js';
 import { Product } from './product.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'categories', timestamps: false })
 export class Category extends Model {
@@ -36,8 +37,8 @@ export class Category extends Model {
   declare isActive: boolean | null;
 
   @HasMany(() => Product)
-  declare products: Product[];
+  declare products: Relation<Product>[];
 
   @HasMany(() => Ingredient)
-  declare ingredients: Ingredient[];
+  declare ingredients: Relation<Ingredient>[];
 }

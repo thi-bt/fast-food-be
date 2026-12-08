@@ -11,6 +11,7 @@ import {
 } from 'sequelize-typescript';
 import { CartItem } from './cart-item.model.js';
 import { User } from './user.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'carts', timestamps: false })
 export class Cart extends Model {
@@ -24,8 +25,8 @@ export class Cart extends Model {
   declare userId: number | null;
 
   @BelongsTo(() => User)
-  declare user: User;
+  declare user: Relation<User>;
 
   @HasMany(() => CartItem)
-  declare items: CartItem[];
+  declare items: Relation<CartItem>[];
 }

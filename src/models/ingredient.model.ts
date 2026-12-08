@@ -12,6 +12,7 @@ import {
 } from 'sequelize-typescript';
 import { Category } from './category.model.js';
 import { ProductIngredient } from './product-ingredients.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'ingredients', timestamps: false })
 export class Ingredient extends Model {
@@ -46,8 +47,8 @@ export class Ingredient extends Model {
   declare categoryId: number;
 
   @BelongsTo(() => Category)
-  declare category: Category;
+  declare category: Relation<Category>;
 
   @HasMany(() => ProductIngredient)
-  declare productIngredients: ProductIngredient[];
+  declare productIngredients: Relation<ProductIngredient>[];
 }

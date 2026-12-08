@@ -13,6 +13,7 @@ import {
 import { CartItem } from './cart-item.model.js';
 import { OrderItem } from './order-item.model.js';
 import { Product } from './product.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'product_variants', timestamps: false })
 export class ProductVariant extends Model {
@@ -43,11 +44,11 @@ export class ProductVariant extends Model {
   declare productId: number;
 
   @BelongsTo(() => Product)
-  declare product: Product;
+  declare product: Relation<Product>;
 
   @HasMany(() => OrderItem)
-  declare orderItems: OrderItem[];
+  declare orderItems: Relation<OrderItem>[];
 
   @HasMany(() => CartItem)
-  declare cartItems: CartItem[];
+  declare cartItems: Relation<CartItem>[];
 }

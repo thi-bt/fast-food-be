@@ -14,6 +14,7 @@ import { Order } from './order.model.js';
 import { OrderItemIngredient } from './order-item-ingredient.model.js';
 import { Product } from './product.model.js';
 import { ProductVariant } from './product-variant.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'order_items', timestamps: false })
 export class OrderItem extends Model {
@@ -40,14 +41,14 @@ export class OrderItem extends Model {
   declare variantId: number | null;
 
   @BelongsTo(() => Order)
-  declare order: Order;
+  declare order: Relation<Order>;
 
   @BelongsTo(() => Product)
-  declare product: Product;
+  declare product: Relation<Product>;
 
   @BelongsTo(() => ProductVariant)
-  declare variant: ProductVariant;
+  declare variant: Relation<ProductVariant>;
 
   @HasMany(() => OrderItemIngredient)
-  declare ingredients: OrderItemIngredient[];
+  declare ingredients: Relation<OrderItemIngredient>[];
 }

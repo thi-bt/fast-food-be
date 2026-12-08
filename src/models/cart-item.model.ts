@@ -14,6 +14,7 @@ import { Cart } from './cart.model.js';
 import { CartItemIngredient } from './cart-item-ingredient.model.js';
 import { Product } from './product.model.js';
 import { ProductVariant } from './product-variant.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'cart_items', timestamps: false })
 export class CartItem extends Model {
@@ -40,14 +41,14 @@ export class CartItem extends Model {
   declare variantId: number | null;
 
   @BelongsTo(() => Cart)
-  declare cart: Cart;
+  declare cart: Relation<Cart>;
 
   @BelongsTo(() => Product)
-  declare product: Product;
+  declare product: Relation<Product>;
 
   @BelongsTo(() => ProductVariant)
-  declare variant: ProductVariant;
+  declare variant: Relation<ProductVariant>;
 
   @HasMany(() => CartItemIngredient)
-  declare ingredients: CartItemIngredient[];
+  declare ingredients: Relation<CartItemIngredient>[];
 }

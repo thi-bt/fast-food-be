@@ -13,6 +13,7 @@ import { Order } from './order.model.js';
 import { Cart } from './cart.model.js';
 import { UserCoupon } from './user-coupon.model.js';
 import { Review } from './review.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'users', timestamps: false })
 export class User extends Model {
@@ -46,17 +47,17 @@ export class User extends Model {
   declare provider: string | null;
 
   @HasMany(() => Address)
-  declare addresses: Address[];
+  declare addresses: Relation<Address>[];
 
   @HasMany(() => Order)
-  declare orders: Order[];
+  declare orders: Relation<Order>[];
 
   @HasMany(() => Cart)
-  declare carts: Cart[];
+  declare carts: Relation<Cart>[];
 
   @HasMany(() => UserCoupon)
-  declare userCoupons: UserCoupon[];
+  declare userCoupons: Relation<UserCoupon>[];
 
   @HasMany(() => Review)
-  declare reviews: Review[];
+  declare reviews: Relation<Review>[];
 }

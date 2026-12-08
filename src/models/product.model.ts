@@ -18,6 +18,7 @@ import { OrderItem } from './order-item.model.js';
 import { ProductIngredient } from './product-ingredients.model.js';
 import { ProductVariant } from './product-variant.model.js';
 import { Review } from './review.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'products', timestamps: false })
 export class Product extends Model {
@@ -53,23 +54,23 @@ export class Product extends Model {
   declare categoryId: number;
 
   @BelongsTo(() => Category)
-  declare category: Category;
+  declare category: Relation<Category>;
 
   @HasMany(() => ProductVariant)
-  declare variants: ProductVariant[];
+  declare variants: Relation<ProductVariant>[];
 
   @HasMany(() => ProductIngredient)
-  declare productIngredients: ProductIngredient[];
+  declare productIngredients: Relation<ProductIngredient>[];
 
   @BelongsToMany(() => Ingredient, () => ProductIngredient)
-  declare ingredients: Ingredient[];
+  declare ingredients: Relation<Ingredient>[];
 
   @HasMany(() => OrderItem)
-  declare orderItems: OrderItem[];
+  declare orderItems: Relation<OrderItem>[];
 
   @HasMany(() => CartItem)
-  declare cartItems: CartItem[];
+  declare cartItems: Relation<CartItem>[];
 
   @HasMany(() => Review)
-  declare reviews: Review[];
+  declare reviews: Relation<Review>[];
 }

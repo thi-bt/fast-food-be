@@ -9,6 +9,7 @@ import {
   HasMany,
 } from 'sequelize-typescript';
 import { UserCoupon } from './user-coupon.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'coupons', timestamps: false })
 export class Coupon extends Model {
@@ -57,5 +58,5 @@ export class Coupon extends Model {
   declare isActive: boolean | null;
 
   @HasMany(() => UserCoupon)
-  declare userCoupons: UserCoupon[];
+  declare userCoupons: Relation<UserCoupon>[];
 }

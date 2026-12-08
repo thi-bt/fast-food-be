@@ -11,6 +11,7 @@ import {
 } from 'sequelize-typescript';
 import { Coupon } from './coupon.model.js';
 import { User } from './user.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'user_coupons', timestamps: false })
 export class UserCoupon extends Model {
@@ -36,8 +37,8 @@ export class UserCoupon extends Model {
   declare couponId: number;
 
   @BelongsTo(() => User)
-  declare user: User;
+  declare user: Relation<User>;
 
   @BelongsTo(() => Coupon)
-  declare coupon: Coupon;
+  declare coupon: Relation<Coupon>;
 }

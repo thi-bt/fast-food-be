@@ -14,6 +14,7 @@ import { Address } from './address.model.js';
 import { OrderItem } from './order-item.model.js';
 import { Review } from './review.model.js';
 import { User } from './user.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'orders', timestamps: false })
 export class Order extends Model {
@@ -61,14 +62,14 @@ export class Order extends Model {
   declare addressId: number;
 
   @BelongsTo(() => User)
-  declare user: User;
+  declare user: Relation<User>;
 
   @BelongsTo(() => Address)
-  declare address: Address;
+  declare address: Relation<Address>;
 
   @HasMany(() => OrderItem)
-  declare items: OrderItem[];
+  declare items: Relation<OrderItem>[];
 
   @HasMany(() => Review)
-  declare reviews: Review[];
+  declare reviews: Relation<Review>[];
 }

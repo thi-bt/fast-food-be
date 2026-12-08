@@ -12,6 +12,7 @@ import {
 import { Order } from './order.model.js';
 import { Product } from './product.model.js';
 import { User } from './user.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'reviews', timestamps: false })
 export class Review extends Model {
@@ -43,11 +44,11 @@ export class Review extends Model {
   declare orderId: number;
 
   @BelongsTo(() => User)
-  declare user: User;
+  declare user: Relation<User>;
 
   @BelongsTo(() => Product)
-  declare product: Product;
+  declare product: Relation<Product>;
 
   @BelongsTo(() => Order)
-  declare order: Order;
+  declare order: Relation<Order>;
 }

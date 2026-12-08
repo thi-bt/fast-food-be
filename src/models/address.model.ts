@@ -12,6 +12,7 @@ import {
 } from 'sequelize-typescript';
 import { Order } from './order.model.js';
 import { User } from './user.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'addresses', timestamps: false })
 export class Address extends Model {
@@ -51,8 +52,8 @@ export class Address extends Model {
   declare userId: number;
 
   @BelongsTo(() => User)
-  declare user: User;
+  declare user: Relation<User>;
 
   @HasMany(() => Order)
-  declare orders: Order[];
+  declare orders: Relation<Order>[];
 }

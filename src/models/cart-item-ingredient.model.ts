@@ -11,6 +11,7 @@ import {
 } from 'sequelize-typescript';
 import { CartItem } from './cart-item.model.js';
 import { Ingredient } from './ingredient.model.js';
+import type { Relation } from './relation.js';
 
 @Table({ tableName: 'cart', timestamps: false })
 export class CartItemIngredient extends Model {
@@ -33,8 +34,8 @@ export class CartItemIngredient extends Model {
   declare quantity: number | null;
 
   @BelongsTo(() => CartItem)
-  declare cartItem: CartItem;
+  declare cartItem: Relation<CartItem>;
 
   @BelongsTo(() => Ingredient)
-  declare ingredient: Ingredient;
+  declare ingredient: Relation<Ingredient>;
 }
