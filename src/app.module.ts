@@ -4,7 +4,7 @@ import { AppService } from './app.service.js';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { sequelizeConfig } from './config/sequelizeConfig.js';
-import { CategoryModule } from './modules/category/category.module.js';
+// import { CategoryModule } from './modules/category/category.module.js';
 
 @Module({
   imports: [
@@ -13,7 +13,7 @@ import { CategoryModule } from './modules/category/category.module.js';
       inject: [ConfigService],
       useFactory: sequelizeConfig
     }),
-    CategoryModule,
+    // CategoryModule,
   ],
   controllers: [AppController],
   providers: [AppService],

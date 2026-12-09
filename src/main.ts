@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
-import { TransformInterceptor } from './interceptors/response.interceptor.js';
+// import { TransformInterceptor } from './interceptors/response.interceptor.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -13,7 +13,7 @@ async function bootstrap() {
       transformOptions: { enableImplicitConversion: false }, // cho phép tranform dữ liệu của fields
     }),
   );
-  app.useGlobalInterceptors(new TransformInterceptor());
+  app.useGlobalInterceptors();
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();
